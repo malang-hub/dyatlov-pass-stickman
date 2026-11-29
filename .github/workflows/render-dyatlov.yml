@@ -1,7 +1,7 @@
 name: Render Dyatlov Pass Video
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -19,8 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: growkaz-stickman-studio/kit/package.json
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -57,4 +55,38 @@ jobs:
       - name: Generate beats and shots
         working-directory: growkaz-stickman-studio/kit
         run: |
-          python
+          python tools/beats.py --project ../projects/dyatlov-pass
+
+      - name: Render video (full quality, ~45-90 min)
+        working-directory: growkaz-stickman-studio/kit
+        env:
+          DISPLAY: ':99'
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 &
+          sleep 2
+          node render.mjs --project ../projects/dyatlov-pass
+
+      - name: Mix audio and mux final MP4
+        working-directory: growkaz-stickman-studio/kit
+        run: |
+          python audio/mix.py --project ../projects/dyatlov-pass
+
+      - name: Verify output
+        run: |
+          ls -la growkaz-stickman-studio/projects/dyatlov-pass/build/
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 growkaz-stickman-studio/projects/dyatlov-pass/build/*.mp4
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dyatlov-pass-video
+          path: growkaz-stickman-studio/projects/dyatlov-pass/build/*.mp4
+          retention-days: 30
+
+      - name: Upload contact sheets (for review)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dyatlov-pass-sheets
+          path: growkaz-stickman-studio/projects/dyatlov-pass/build/sheets/*.png
+          retention-days: 30

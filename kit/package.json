@@ -1,0 +1,15 @@
+{
+  "name": "growkaz-stickman-studio",
+  "version": "1.0.0",
+  "description": "GrowKaz Stickman Studio - cinematic 2D animation engine",
+  "type": "module",
+  "scripts": {
+    "test": "node render.mjs --project examples/reaction-time --sheet --scale 0.3"
+  },
+  "dependencies": {
+    "three": "^0.165.0",
+    "playwright": "^1.40.0",
+    "canvas": "^2.11.0"
+  },
+  "devDependencies": {}
+}

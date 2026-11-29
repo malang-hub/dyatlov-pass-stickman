@@ -1,0 +1,148 @@
+{
+  "shots": [
+    {
+      "id": "01",
+      "startTime": 0,
+      "endTime": 4,
+      "startFrame": 0,
+      "endFrame": 96,
+      "duration": 4,
+      "type": "titleCard",
+      "set": "default",
+      "description": "Title card: REACTION TIME",
+      "caption": "",
+      "title": "REACTION TIME",
+      "subtitle": "The 13ms Lie",
+      "glitch": true
+    },
+    {
+      "id": "02",
+      "startTime": 4,
+      "endTime": 8,
+      "startFrame": 96,
+      "endFrame": 192,
+      "duration": 4,
+      "type": "wide",
+      "set": "lab",
+      "description": "Dr. Aria in neuro lab, EEG cap on head",
+      "caption": "Your brain lies to you. Constantly.",
+      "characters": [
+        {"name": "ARIA", "x": -100, "y": 0, "scale": 1, "color": "#00ff88", "rimColor": "#4ade80", "label": "DR. ARIA"}
+      ]
+    },
+    {
+      "id": "03",
+      "startTime": 8,
+      "endTime": 12,
+      "startFrame": 192,
+      "endFrame": 288,
+      "duration": 4,
+      "type": "bigFace",
+      "set": "lab",
+      "description": "Dr. Aria close-up, eyes tracking",
+      "caption": "What you see... happened 13 milliseconds ago.",
+      "skinColor": "#f5deb3",
+      "eyeState": "wide",
+      "breathFrost": false
+    },
+    {
+      "id": "04",
+      "startTime": 12,
+      "endTime": 16,
+      "startFrame": 288,
+      "endFrame": 384,
+      "duration": 4,
+      "type": "blueprint",
+      "set": "lab",
+      "description": "Neural pathway diagram",
+      "caption": "Retina → Thalamus → Visual Cortex → Motor Cortex → Finger",
+      "elements": [
+        {"type": "text", "text": "NEURAL PATHWAY", "x": 100, "y": 100},
+        {"type": "rect", "x": 100, "y": 150, "w": 200, "h": 60},
+        {"type": "text", "text": "RETINA", "x": 120, "y": 185},
+        {"type": "line", "x1": 300, "y1": 180, "x2": 400, "y2": 180},
+        {"type": "rect", "x": 400, "y": 150, "w": 200, "h": 60},
+        {"type": "text", "text": "THALAMUS", "x": 420, "y": 185},
+        {"type": "line", "x1": 600, "y1": 180, "x2": 700, "y2": 180},
+        {"type": "rect", "x": 700, "y": 150, "w": 220, "h": 60},
+        {"type": "text", "text": "VISUAL CORTEX", "x": 720, "y": 185}
+      ]
+    },
+    {
+      "id": "05",
+      "startTime": 16,
+      "endTime": 20,
+      "startFrame": 384,
+      "endFrame": 480,
+      "duration": 4,
+      "type": "wide",
+      "set": "gaming",
+      "description": "Jax at gaming setup, intense focus",
+      "caption": "Pro gamers train to beat the lag.",
+      "characters": [
+        {"name": "JAX", "x": 0, "y": 0, "scale": 1, "color": "#ff6600", "rimColor": "#fb923c", "label": "JAX"}
+      ]
+    },
+    {
+      "id": "06",
+      "startTime": 20,
+      "endTime": 24,
+      "startFrame": 480,
+      "endFrame": 576,
+      "duration": 4,
+      "type": "lowPoly3D",
+      "set": "brain",
+      "description": "3D journey through neural pathways",
+      "caption": "But biology has a hard limit.",
+      "lowPolyScene": "neuralPathway"
+    },
+    {
+      "id": "07",
+      "startTime": 24,
+      "endTime": 28,
+      "startFrame": 576,
+      "endFrame": 672,
+      "duration": 4,
+      "type": "dataOverlay",
+      "set": "lab",
+      "description": "Reaction time data",
+      "caption": "Average human: 250ms. Pro gamer: 150ms. Hard limit: ~130ms.",
+      "title": "REACTION TIMES",
+      "lines": [
+        "AVERAGE HUMAN:    250ms",
+        "PRO GAMER:        150ms",
+        "BIOLOGICAL LIMIT: 130ms",
+        "--------------------------",
+        "THE GAP:          13ms (visual processing)"
+      ]
+    },
+    {
+      "id": "08",
+      "startTime": 28,
+      "endTime": 32,
+      "startFrame": 672,
+      "endFrame": 768,
+      "duration": 4,
+      "type": "freezeFrame",
+      "set": "lab",
+      "description": "Freeze on the 13ms number",
+      "caption": "That 13ms is why you'll never catch the fly."
+    },
+    {
+      "id": "09",
+      "startTime": 32,
+      "endTime": 36,
+      "startFrame": 768,
+      "endFrame": 864,
+      "duration": 4,
+      "type": "wide",
+      "set": "default",
+      "description": "Split screen: Aria and Jax side by side",
+      "caption": "Your brain predicts the present. That's the hack.",
+      "characters": [
+        {"name": "ARIA", "x": -200, "y": 0, "scale": 0.8, "color": "#00ff88", "rimColor": "#4ade80"},
+        {"name": "JAX", "x": 200, "y": 0, "scale": 0.8, "color": "#ff6600", "rimColor": "#fb923c"}
+      ]
+    }
+  ]
+}

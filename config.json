@@ -1,0 +1,14 @@
+{
+  "name": "dyatlov-pass",
+  "title": "DYATLOV PASS",
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "style": "emerald",
+  "captions": false,
+  "voiceover": "ElevenLabs_2026-11-28T14_58_22_Mike - 2D & 3D POV_Storytime _pvc_s50_sim75_v4.mp3",
+  "script": "dyatlov_script.txt",
+  "projectPath": "projects/dyatlov-pass"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "reaction-time",
+  "title": "Reaction Time",
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "style": "emerald",
+  "captions": false,
+  "voiceover": "voiceover.mp3",
+  "projectPath": "examples/reaction-time"
+}

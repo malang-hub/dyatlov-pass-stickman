@@ -1,7 +1,7 @@
 name: Render Dyatlov Pass Video
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 jobs:

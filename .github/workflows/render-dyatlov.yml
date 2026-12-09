@@ -33,6 +33,13 @@ jobs:
       - name: Install JS dependencies
         working-directory: growkaz-stickman-studio/kit
         run: npm install
+        
+      - name: Debug repository structure
+        run: |
+          ls -la
+          find . -maxdepth 3 -type d | head -30
+          find . -name "package.json" | head -10
+          find . -name "render.mjs" | head -5
 
       - name: Install Playwright Chromium
         working-directory: growkaz-stickman-studio/kit

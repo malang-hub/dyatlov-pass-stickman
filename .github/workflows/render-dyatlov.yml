@@ -31,7 +31,7 @@ jobs:
           sudo apt-get install -y ffmpeg xvfb
 
       - name: Install JS dependencies
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         run: npm install
         
       - name: Debug repository structure
@@ -42,7 +42,7 @@ jobs:
           find . -name "render.mjs" | head -5
 
       - name: Install Playwright Chromium
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         run: npx playwright install chromium
 
       - name: Install Python dependencies
@@ -50,21 +50,21 @@ jobs:
           pip install numpy scipy faster-whisper
 
       - name: Verify kit
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         run: python tools/verify_kit.py
 
       - name: Transcribe audio (Whisper)
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         run: |
           python tools/transcribe.py --project ../projects/dyatlov-pass --model small --lang en
 
       - name: Generate beats and shots
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         run: |
           python tools/beats.py --project ../projects/dyatlov-pass
 
       - name: Render video (full quality, ~45-90 min)
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         env:
           DISPLAY: ':99'
         run: |
@@ -73,20 +73,20 @@ jobs:
           node render.mjs --project ../projects/dyatlov-pass
 
       - name: Mix audio and mux final MP4
-        working-directory: growkaz-stickman-studio/kit
+        working-directory: kit
         run: |
           python audio/mix.py --project ../projects/dyatlov-pass
 
       - name: Verify output
         run: |
-          ls -la growkaz-stickman-studio/projects/dyatlov-pass/build/
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 growkaz-stickman-studio/projects/dyatlov-pass/build/*.mp4
+          ls -la projects/dyatlov-pass/build/
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 projects/dyatlov-pass/build/*.mp4
 
       - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
           name: dyatlov-pass-video
-          path: growkaz-stickman-studio/projects/dyatlov-pass/build/*.mp4
+          path: projects/dyatlov-pass/build/*.mp4
           retention-days: 30
 
       - name: Upload contact sheets (for review)
@@ -94,5 +94,5 @@ jobs:
         if: always()
         with:
           name: dyatlov-pass-sheets
-          path: growkaz-stickman-studio/projects/dyatlov-pass/build/sheets/*.png
+          path: projects/dyatlov-pass/build/sheets/*.png
           retention-days: 30

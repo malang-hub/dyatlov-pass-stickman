@@ -56,7 +56,9 @@ jobs:
       - name: Prepare Dyatlov Pass project
         run: |
          mkdir -p projects/dyatlov-pass/input projects/dyatlov-pass/timeline projects/dyatlov-pass/story
-               cp config.json projects/dyatlov-pass/config.json
+         cp config.json projects/dyatlov-pass/config.json
+         cp "ElevenLabs_2026-11-28T14_58_22_Mike - 2D & 3D POV_Storytime _pvc_s50_sim75_v4.mp3" \
+         projects/dyatlov-pass/input/
           
       - name: Transcribe audio (Whisper)
         working-directory: kit

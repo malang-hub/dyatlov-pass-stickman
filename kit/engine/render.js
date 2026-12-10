@@ -1,6 +1,7 @@
 // render.js - Main rendering pipeline for GrowKaz Stickman Studio
 import fs from 'fs';
 import path from 'path';
+import { createCanvas } from 'canvas';
 import { Engine } from './core.js';
 import { loadShots } from './shot-loader.js';
 import { loadSets } from './set-loader.js';
@@ -132,9 +133,4 @@ async function renderFull(engine, shots, sets, config, args, framesDir, buildDir
 
   await createVideo(framesDir, path.join(buildDir, `${config.title}.mp4`), config.fps);
   console.log(`Full video saved to ${path.join(buildDir, `${config.title}.mp4`)}`);
-}
-
-function createCanvas(width, height) {
-  const { createCanvas } = await import('canvas');
-  return createCanvas(width, height);
 }

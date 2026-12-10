@@ -56,7 +56,7 @@ jobs:
       - name: Prepare Dyatlov Pass project
         run: |
          mkdir -p projects/dyatlov-pass/input projects/dyatlov-pass/timeline projects/dyatlov-pass/story
-          cp config.json projects/dyatlov-pass/config.json
+               cp config.json projects/dyatlov-pass/config.json
           
       - name: Transcribe audio (Whisper)
         working-directory: kit

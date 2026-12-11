@@ -3,11 +3,14 @@ import fs from 'fs';
 import path from 'path';
 
 export async function loadConfig(projectPath) {
-  const configPath = path.join(projectPath, 'config.json');
+  const resolvedProjectPath = path.resolve(projectPath);
+  const configPath = path.join(resolvedProjectPath, 'config.json');
   if (!fs.existsSync(configPath)) {
     throw new Error(`Config not found: ${configPath}`);
   }
-  return JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+  const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+  config.projectPath = resolvedProjectPath;
+  return config;
 }
 
 export function getDefaults() {

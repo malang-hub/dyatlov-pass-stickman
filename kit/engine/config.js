@@ -8,7 +8,7 @@ export async function loadConfig(projectPath) {
   if (!fs.existsSync(configPath)) {
     throw new Error(`Config not found: ${configPath}`);
   }
-  const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+ const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
   config.projectPath = resolvedProjectPath;
   return config;
 }
